@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلانر رمضان</title>
+<style>
+:root{--green:#315b4b;--sage:#dce8d5;--gold:#c99a45;--cream:#fffaf0;--ink:#263b32;--line:#d9dfd2}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2e9;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(135deg,#234b3c,#52765b);color:#fff;text-align:center;padding:38px 18px 32px;position:relative;overflow:hidden}
+header:before,header:after{content:"✦";position:absolute;color:#f2d58d;font-size:28px;opacity:.8}
+header:before{left:8%;top:18px}header:after{right:9%;bottom:18px}
+header h1{font-size:clamp(2rem,6vw,3.3rem);margin:0 0 4px}
+header p{margin:0;color:#f7edcf}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px 50px}
+.toolbar{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:16px}
+button{border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e4eadf;color:var(--green);border:1px solid #cbd7c7}
+.notice{font-size:.88rem;color:#5d7164;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #243d2b0c}
+.card h2{font-size:1.15rem;color:var(--green);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.goals{grid-column:span 4}.times{grid-column:span 4}.dua{grid-column:span 4}
+.tracker{grid-column:span 12}.notes{grid-column:span 6}.habit{grid-column:span 6}
+.field{display:block;width:100%;border:1px solid #d8dfd3;background:#fffef9;border-radius:10px;padding:10px 12px;font:inherit;color:var(--ink);outline:none}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c99a4520}
+textarea.field{resize:vertical;min-height:88px}
+.stack{display:grid;gap:9px}
+.inline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:.9rem;color:#52665a}
+label .field{margin-top:4px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+.table-wrap{overflow-x:auto}
+th,td{border:1px solid #dce2d7;padding:7px;text-align:center}
+th{background:#e5eddf;color:var(--green);font-weight:700}
+td input[type=text]{width:100%;min-width:50px;border:0;background:transparent;padding:7px;text-align:center;font:inherit}
+td input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+.day{font-weight:bold;color:var(--green);white-space:nowrap}
+.habit-list{display:grid;gap:9px}
+.habit-row{display:flex;align-items:center;gap:9px;background:#fffef9;border:1px solid var(--line);padding:9px 11px;border-radius:10px}
+.habit-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+.habit-row input[type=text]{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);outline:none}
+footer{text-align:center;color:#6c7d70;padding:20px 0 0;font-size:.9rem}
+@media(max-width:760px){.goals,.times,.dua,.notes,.habit{grid-column:span 12}.wrap{padding-inline:10px}.card{padding:14px}}
+@media print{body{background:white}.toolbar,.notice{display:none}.wrap{max-width:none;margin:0;padding:8px}.card{box-shadow:none;break-inside:avoid}header{padding:20px}.field{border:1px solid #aaa}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌙 بلانر رمضان</h1>
+  <p>شهرٌ للسكينة، والعبادة، والبدايات الجميلة</p>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button class="secondary" onclick="window.print()">طباعة البلانر</button>
+    <button class="secondary" onclick="exportData()">تنزيل نسخة احتياطية</button>
+    <button onclick="clearData()">مسح جميع البيانات</button>
+  </div>
+  <p class="notice">اكتبي مباشرة في الخانات؛ تُحفظ تغييراتك تلقائياً على هذا الجهاز والمتصفح.</p>
+  <section class="grid">
+    <article class="card goals">
+      <h2>🎯 أهدافي في رمضان</h2>
+      <div class="stack">
+        <input class="field save" placeholder="هدفي الأول…">
+        <input class="field save" placeholder="هدفي الثاني…">
+        <input class="field save" placeholder="هدفي الثالث…">
+        <input class="field save" placeholder="هدفي الرابع…">
+      </div>
+    </article>
+    <article class="card times">
+      <h2>🕰️ أوقات مهمة</h2>
+      <div class="stack">
+        <label>وقت السحور<input class="field save" placeholder="مثال: 04:00"></label>
+        <label>وقت الإمساك<input class="field save" placeholder="اكتبي الوقت"></label>
+        <label>وقت الإفطار<input class="field save" placeholder="اكتبي الوقت"></label>
+        <label>مواعيد الصلاة أو التراويح<input class="field save" placeholder="اكتبي المواعيد"></label>
+      </div>
+    </article>
+    <article class="card dua">
+      <h2>🤲 أدعيتي</h2>
+      <textarea class="field save" placeholder="اكتبي الأدعية التي تريدين تذكّرها…"></textarea>
+    </article>
+    <article class="card tracker">
+      <h2>📅 متابعة أيام رمضان</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>اليوم</th><th>العبادات</th><th>القرآن الكريم</th><th>عمل صالح</th><th>ملاحظات</th></tr></thead>
+          <tbody id="days"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="card habit">
+      <h2>🌿 عادات أريد المحافظة عليها</h2>
+      <div class="habit-list" id="habits">
+        <div class="habit-row"><input type="checkbox" class="save"><input class="save" type="text" placeholder="الصلاة في وقتها"></div>
+        <div class="habit-row"><input type="checkbox" class="save"><input class="save" type="text" placeholder="ورد القرآن"></div>
+        <div class="habit-row"><input type="checkbox" class="save"><input class="save" type="text" placeholder="الأذكار"></div>
+        <div class="habit-row"><input type="checkbox" class="save"><input class="save" type="text" placeholder="صلة الرحم"></div>
+        <div class="habit-row"><input type="checkbox" class="save"><input class="save" type="text" placeholder="عادة أخرى…"></div>
+      </div>
+    </article>
+    <article class="card notes">
+      <h2>📝 ملاحظات وتذكيرات</h2>
+      <textarea class="field save" placeholder="مواعيد، مهام، أفكار أو أمور لا أريد نسيانها…"></textarea>
+    </article>
+    <article class="card notes">
+      <h2>✨ لحظات ممتنة لها</h2>
+      <textarea class="field save" placeholder="اكتبي نعماً صغيرة أو لحظات جميلة عشتِها اليوم…"></textarea>
+    </article>
+  </section>
+  <footer>اللهم أعنّا على ذكرك وشكرك وحسن عبادتك 🤍</footer>
+</main>
+<script>
+const tbody=document.getElementById('days');
+for(let i=1;i<=30;i++){
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td class="day">${i}</td><td><input type="text" class="save" aria-label="عبادات اليوم ${i}"></td><td><input type="text" class="save" aria-label="القرآن اليوم ${i}"></td><td><input type="text" class="save" aria-label="عمل صالح اليوم ${i}"></td><td><input type="text" class="save" aria-label="ملاحظات اليوم ${i}"></td>`;
+ tbody.appendChild(tr);
+}
+const fields=[...document.querySelectorAll('.save')];
+function saveAll(){localStorage.setItem('ramadanPlanner',JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value)));}
+function loadAll(){try{const data=JSON.parse(localStorage.getItem('ramadanPlanner')||'[]');fields.forEach((el,i)=>{if(i<data.length){if(el.type==='checkbox')el.checked=!!data[i];else el.value=data[i]??'';}})}catch(e){}}
+fields.forEach(el=>{el.addEventListener('input',saveAll);el.addEventListener('change',saveAll)});
+function clearData(){if(confirm('هل تريدين مسح كل ما كتبتِه؟ لا يمكن التراجع عن هذه الخطوة.')){localStorage.removeItem('ramadanPlanner');fields.forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});}}
+function exportData(){const blob=new Blob([JSON.stringify(fields.map(el=>el.type==='checkbox'?el.checked:el.value),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ramadan-planner-backup.json';a.click();URL.revokeObjectURL(a.href);}
+loadAll();
+</script>
+</body>
+</html>
